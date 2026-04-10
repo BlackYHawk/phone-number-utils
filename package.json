@@ -1,5 +1,5 @@
 {
-  "name": "phone-number-utils",
+  "name": "phone-number-cn",
   "version": "1.0.0",
   "description": "手机号运营商、归属地查询工具库",
   "main": "dist/index.js",
