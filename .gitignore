@@ -4,7 +4,5 @@ dist/
 .omc/
 *.dat
 *.xlsx
-phone.dat
-phone.xlsx
 *.log
 .DS_Store

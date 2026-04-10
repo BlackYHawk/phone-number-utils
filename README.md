@@ -13,7 +13,7 @@
 ## 安装
 
 ```bash
-npm install
+npm install phone-number-utils
 ```
 
 ## 数据文件
