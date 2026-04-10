@@ -160,3 +160,7 @@ phone-number-cn/
 ## 协议
 
 Apache License 2.0 - 详见 [LICENSE](LICENSE) 文件
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=BlackYHawk/phone-number-utils&type=date&legend=top-left)](https://www.star-history.com/#BlackYHawk/phone-number-utils&type=date&legend=top-left)
