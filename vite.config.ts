@@ -11,9 +11,6 @@ export default defineConfig({
     },
     rollupOptions: {
       external: ['node:fs', 'node:path', 'node:crypto'],
-      output: {
-        preserveModules: false,
-      },
     },
     outDir: 'dist',
     emptyOutDir: true,
