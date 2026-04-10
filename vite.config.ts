@@ -9,7 +9,7 @@ export default defineConfig({
       formats: ['es', 'cjs'],
       fileName: (format) => `index.${format === 'es' ? 'js' : 'cjs'}`,
     },
-    rollupOptions: {
+    rolldownOptions: {
       external: ['node:fs', 'node:path', 'node:crypto'],
     },
     outDir: 'dist',
