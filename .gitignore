@@ -1,0 +1,10 @@
+node_modules/
+coverage/
+dist/
+.omc/
+*.dat
+*.xlsx
+phone.dat
+phone.xlsx
+*.log
+.DS_Store
