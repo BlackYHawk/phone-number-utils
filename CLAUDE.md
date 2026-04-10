@@ -4,7 +4,7 @@
 
 ## 项目概述
 
-phone-number-utils 是一个手机号码归属地和运营商查询工具库，使用二进制 `.dat` 文件存储数据，支持本地文件和远程 URL 加载。
+phone-number-cn 是一个手机号码归属地和运营商查询工具库，使用二进制 `.dat` 文件存储数据，支持本地文件和远程 URL 加载。
 
 ## 技术栈
 
@@ -23,6 +23,9 @@ npm run typecheck # 类型检查
 ```
 
 ## 核心模块
+
+### src/index.ts
+入口文件，导出便捷 `lookup()` 函数，自动加载当前目录下的 `phone.dat` 文件。
 
 ### src/types.ts
 类型定义，包含 `PhoneType` 枚举、`LookupResult`、`PhoneDatHeader` 等接口。
@@ -97,3 +100,4 @@ chore: 构建/工具
 - .dat 文件使用小端序（little-endian）存储多字节整数
 - 数据文件最大 50MB
 - 远程加载超时时间为 30 秒
+- 便捷 `lookup()` 函数默认查找当前目录下的 `phone.dat`

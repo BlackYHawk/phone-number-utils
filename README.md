@@ -1,4 +1,4 @@
-# phone-number-utils
+# phone-number-cn
 
 手机号码归属地和运营商查询工具库，支持从 `.dat` 文件高效读取数据。
 
@@ -13,12 +13,12 @@
 ## 安装
 
 ```bash
-npm install phone-number-utils
+npm install phone-number-cn
 ```
 
 ## 数据文件
 
-使用原始项目中的 `phone.dat` 文件（由 `phone.xlsx` 转换而来）。
+使用 `phone.dat` 文件（由 `phone.xlsx` 转换而来）。
 
 转换脚本位于 `scripts/` 目录：
 - `excel-to-dat.ts`：将 Excel 文件转换为二进制 .dat 格式
@@ -26,15 +26,14 @@ npm install phone-number-utils
 
 ## 使用方法
 
-### 本地文件查询
+### 便捷用法（推荐）
+
+自动查找并加载当前目录下的 `phone.dat` 文件：
 
 ```typescript
-import { PhoneDatManager } from './src/manager'
+import { lookup } from 'phone-number-cn'
 
-const manager = new PhoneDatManager()
-await manager.load('path/to/phone.dat')
-
-const result = manager.lookup('13800138000')
+const result = lookup('13800138000')
 if (result) {
   console.log(result.content.province)  // 省
   console.log(result.content.city)     // 市
@@ -42,6 +41,17 @@ if (result) {
   console.log(result.content.zipCode)  // 邮编
   console.log(result.phoneType)        // 运营商类型
 }
+```
+
+### 手动加载文件
+
+```typescript
+import { PhoneDatManager } from 'phone-number-cn'
+
+const manager = new PhoneDatManager()
+await manager.load('path/to/phone.dat')
+
+const result = manager.lookup('13800138000')
 ```
 
 ### 远程 URL 查询
@@ -53,15 +63,25 @@ await manager.loadFromUrl('https://example.com/phone.dat')
 const result = manager.lookup('13800138000')
 ```
 
-### 直接调用（单次查询）
+### 低级 API
 
 ```typescript
-import { lookupPhone } from './src/lookup'
+import { lookupPhone } from 'phone-number-cn'
 
 const result = lookupPhone(buffer, '13800138000')
 ```
 
 ## API
+
+### lookup(phoneNumber)
+
+便捷函数，自动加载 `phone.dat` 并查询号码信息。
+
+| 参数 | 类型 | 说明 |
+|------|------|------|
+| `phoneNumber` | `string` | 手机号（支持带 +86 前缀） |
+
+返回 `LookupResult | null`
 
 ### PhoneDatManager
 
@@ -73,15 +93,6 @@ const result = lookupPhone(buffer, '13800138000')
 | `lookup(phoneNumber)` | 查询号码信息 |
 | `getVersion()` | 获取数据版本 |
 | `isLoaded()` | 检查是否已加载 |
-
-### lookupPhone(buffer, phoneNumber)
-
-| 参数 | 类型 | 说明 |
-|------|------|------|
-| `buffer` | `ArrayBuffer` | .dat 文件内容 |
-| `phoneNumber` | `string` | 手机号（支持带 +86 前缀） |
-
-返回 `LookupResult | null`
 
 ### LookupResult
 
@@ -130,8 +141,9 @@ npm run lint
 ## 项目结构
 
 ```
-phone-number-utils/
+phone-number-cn/
 ├── src/
+│   ├── index.ts       # 入口文件，导出便捷lookup函数
 │   ├── types.ts       # 类型定义
 │   ├── reader.ts      # .dat 文件读取器
 │   ├── lookup.ts      # 手机号查询逻辑
